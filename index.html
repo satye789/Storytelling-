@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jagenberg Inspired | Interactive Storytelling</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Lenis (Smooth Scroll) CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.9/dist/lenis.css">
+</head>
+<body class="loading">
+    
+    <!-- PRELOADER (Animation 1: Custom Loading Animation) -->
+    <div id="preloader">
+        <div class="preloader-text">
+            <span>0%</span>
+        </div>
+        <div class="preloader-bar">
+            <div class="preloader-progress"></div>
+        </div>
+    </div>
+
+    <!-- Custom Advanced GSAP Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+
+    <nav class="navbar">
+        <div class="nav-logo">EPOCH.</div>
+        <div class="nav-links">
+            <a href="#hero" class="magnetic" data-strength="20">Start</a>
+            <a href="#intro" class="magnetic" data-strength="20">Story</a>
+            <a href="#exploration" class="magnetic" data-strength="20">Journey</a>
+            <a href="#insight" class="magnetic" data-strength="20">Vision</a>
+            <!-- NEW: Night Mode Toggle -->
+            <button id="theme-toggle" class="theme-toggle-btn magnetic" data-strength="20" aria-label="Toggle Night Mode">
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu Toggle (Interactive Element 1) -->
+        <div class="mobile-menu-btn">
+            <span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- NEW: Reference Website Background Blob Animations -->
+    <div class="bg-canvas">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main id="smooth-wrapper">
+        <div id="smooth-content">
+            
+            <!-- SECTION 1: HERO -->
+            <section id="hero" class="section hero-section">
+                <!-- Background Animation (Animation 2) -->
+                <div class="hero-bg"></div>
+                <div class="bg-chapter-number bg-chapter-text">Chapter 01</div>
+                
+                <div class="container hero-container">
+                    <div class="hero-content">
+                        <p class="subtitle reveal-text init-hidden">Chapter 01 &mdash; The Origin</p>
+                        <h1 class="title hero-title">
+                            <span class="line"><span class="word init-hidden">Engineering</span></span>
+                            <span class="line"><span class="word init-hidden text-gradient">The Future</span></span>
+                        </h1>
+                        <p class="description reveal-text init-hidden">
+                            A journey through precision, innovation, and an unwavering commitment to excellence. Discover the foundation of our legacy.
+                        </p>
+                        <div class="scroll-indicator init-hidden">
+                            <span>Scroll to explore</span>
+                            <div class="line-down"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: INTRODUCTION -->
+            <!-- Scroll-Based Interaction 1: Parallax Scrolling -->
+            <section id="intro" class="section intro-section">
+                <div class="bg-chapter-number">02</div>
+                <div class="container">
+                    <div class="intro-grid">
+                        <div class="intro-img-wrapper animate-float">
+                            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop" alt="Precision engineering" class="intro-img parallax-img">
+                            
+                            <!-- Interactive Element 2: Clickable Image Hotspots -->
+                            <div class="hotspot" style="top: 40%; left: 30%;">
+                                <div class="hotspot-dot"></div>
+                                <div class="hotspot-tooltip">Precision Machining</div>
+                            </div>
+                            <div class="hotspot" style="top: 70%; left: 60%;">
+                                <div class="hotspot-dot"></div>
+                                <div class="hotspot-tooltip">Automated Assembly</div>
+                            </div>
+                        </div>
+                        <div class="intro-text-wrapper">
+                            <p class="subtitle fade-up">Chapter 02 &mdash; The Philosophy</p>
+                            <h2 class="section-title fade-up">Where vision meets precision.</h2>
+                            <p class="section-desc fade-up">
+                                We believe that true progress is born at the intersection of bold ideas and meticulous execution. Every component, every process is designed to propel industries forward.
+                            </p>
+                            <!-- Interaction 3: Magnetic Buttons -->
+                            <div class="btn-wrap fade-up">
+                                <a href="#" class="btn btn-outline magnetic"><span>Learn our process</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: EXPLORATION (Horizontal Scroll) -->
+            <!-- Scroll-Based Interaction 2: Sticky Pinned Horizontal Scroll Section -->
+            <section id="exploration" class="section horizontal-section">
+                <div class="bg-chapter-number" style="right: auto; left: 5vw;">03</div>
+                <div class="horizontal-container">
+                    <div class="horizontal-panel intro-panel">
+                        <p class="subtitle">Chapter 03 &mdash; The Expansion</p>
+                        <h2 class="section-title huge-title">Beyond boundaries.</h2>
+                        <p class="section-desc">Pushing the limits of what is possible requires a relentless pursuit of new horizons.</p>
+                    </div>
+                    
+                    <div class="horizontal-panel card-panel">
+                        <div class="discover-card interactive-card">
+                            <div class="card-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070&auto=format&fit=crop" alt="Innovation">
+                            </div>
+                            <div class="card-content">
+                                <h3>Innovation Hub</h3>
+                                <p>Pioneering the technologies of tomorrow through dedicated research and development.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="horizontal-panel card-panel">
+                        <div class="discover-card interactive-card">
+                            <div class="card-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=2070&auto=format&fit=crop" alt="Global Reach">
+                            </div>
+                            <div class="card-content">
+                                <h3>Global Network</h3>
+                                <p>Connecting expertise across continents to deliver localized solutions with universal impact.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                     <div class="horizontal-panel card-panel">
+                        <div class="discover-card interactive-card">
+                            <div class="card-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?q=80&w=2070&auto=format&fit=crop" alt="Sustainability">
+                            </div>
+                            <div class="card-content">
+                                <h3>Sustainable Progress</h3>
+                                <p>Building a future where industrial advancement walks hand-in-hand with environmental stewardship.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: INSIGHT -->
+            <!-- Scroll-Based Interaction 3: Scroll-Triggered Reveal Effects (Image Unmasking) -->
+            <section id="insight" class="section insight-section">
+                <div class="bg-chapter-number" style="color: rgba(0,0,0,0.03); -webkit-text-stroke: 1px rgba(0,0,0,0.1);">04</div>
+                <div class="container container-narrow text-center">
+                    <p class="subtitle mx-auto zoom-in">Chapter 04 &mdash; The Core Insight</p>
+                    <!-- Animation 3: GSAP Smooth Text Split Reveal -->
+                    <h2 class="section-title large-title text-reveal">
+                        "The machine does not isolate man from the great problems of nature but plunges him more deeply into them."
+                    </h2>
+                    <p class="author fade-up">&mdash; Antoine de Saint-Exupéry</p>
+                </div>
+                <div class="fullscreen-img-container">
+                    <div class="fullscreen-img mask-img" style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop');"></div>
+                </div>
+            </section>
+
+            <!-- EXTRA CONTENT: MARQUEE -->
+            <section class="marquee-section">
+                <div class="marquee-container">
+                    <div class="marquee-content">
+                        <span>Pioneering Innovation</span><span class="dot"></span>
+                        <span>Sustainable Future</span><span class="dot"></span>
+                        <span>Global Connectivity</span><span class="dot"></span>
+                        <span>Precision Engineering</span><span class="dot"></span>
+                        <span>Pioneering Innovation</span><span class="dot"></span>
+                        <span>Sustainable Future</span><span class="dot"></span>
+                        <span>Global Connectivity</span><span class="dot"></span>
+                        <span>Precision Engineering</span><span class="dot"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: THE ECOSYSTEM (NEW CONTENT) -->
+            <section id="ecosystem" class="section ecosystem-section">
+                <div class="bg-chapter-number">05</div>
+                <div class="container">
+                    <div class="ecosystem-header text-center mx-auto">
+                        <p class="subtitle fade-up">Chapter 05 &mdash; The Ecosystem</p>
+                        <h2 class="section-title fade-up">A connected world.</h2>
+                        <p class="section-desc fade-up mx-auto">
+                            The systems we build do not exist in isolation. They are part of a vast, interconnected digital and physical ecosystem driving the modern economy.
+                        </p>
+                    </div>
+                    
+                    <div class="ecosystem-grid">
+                        <div class="eco-card glass-panel fade-up">
+                            <h3 class="text-gradient h3-title">99.9%</h3>
+                            <h4>Uptime Reliability</h4>
+                            <p>Ensuring that critical infrastructure operates flawlessly across all deployments around the globe.</p>
+                        </div>
+                        <div class="eco-card glass-panel animate-float fade-up">
+                            <!-- Visual Element -->
+                            <div class="illustration-orb"></div>
+                            <h4>Dynamic Synergy</h4>
+                            <p>Our algorithms adapt to environmental changes in real time, maximizing throughput.</p>
+                        </div>
+                        <div class="eco-card glass-panel fade-up">
+                            <h3 class="text-gradient h3-title">120+</h3>
+                            <h4>Global Footprints</h4>
+                            <p>Operating in over 120 key regions, bringing cutting edge tech closer to the communities that need it.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 6: CAPABILITIES (ACCORDION) -->
+            <section id="capabilities" class="section capabilities-section">
+                <div class="bg-chapter-number" style="top: 10%;">06</div>
+                <div class="container container-narrow">
+                    <p class="subtitle fade-up">Chapter 06 &mdash; True Capabilities</p>
+                    <h2 class="section-title fade-up">Engineering the Impossible.</h2>
+                    <p class="section-desc fade-up">
+                        Meticulously crafted solutions for the world's most complex challenges. Explore our core technical competencies.
+                    </p>
+                    
+                    <div class="accordion-group fade-up">
+                        <!-- Accordion Item 1 -->
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span class="accordion-title">Responsive AI Integration</span>
+                                <div class="accordion-icon">
+                                    <span></span><span></span>
+                                </div>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-inner">
+                                    <p>Proprietary machine learning models continuously analyze and predict infrastructure anomalies before they occur. Our neural networks process petabytes of telemetry data, adapting seamlessly to highly volatile environments ensuring uninterrupted service.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Accordion Item 2 -->
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span class="accordion-title">Quantum-Resistant Encryption</span>
+                                <div class="accordion-icon">
+                                    <span></span><span></span>
+                                </div>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-inner">
+                                    <p>As the digital landscape evolves, so do the threats. We proactively employ post-quantum cryptographic standards protecting client payloads at rest and in transit against next-generation decryption algorithms.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Accordion Item 3 -->
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span class="accordion-title">Automated Assembly Protocols</span>
+                                <div class="accordion-icon">
+                                    <span></span><span></span>
+                                </div>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-inner">
+                                    <p>Physical hardware manufacturing handled by fully autonomous robotic nodes. Minimizing human error and multiplying efficiency, yielding components with an unprecedented micron-level precision tolerance.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 7: EVOLUTION (TIMELINE) -->
+            <section id="evolution" class="section timeline-section">
+                <div class="bg-chapter-number" style="top: 5%;">07</div>
+                <div class="container">
+                    <div class="text-center mx-auto" style="margin-bottom: 5rem;">
+                        <p class="subtitle fade-up">Chapter 07 &mdash; The Evolution</p>
+                        <h2 class="section-title fade-up">Charting our trajectory.</h2>
+                    </div>
+
+                    <div class="timeline-wrapper">
+                        <!-- Timeline Line -->
+                        <div class="timeline-progress-bar">
+                            <div class="timeline-progress-fill"></div>
+                        </div>
+
+                        <!-- Timeline Item 1 -->
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content fade-up">
+                                <div class="timeline-date text-gradient">Phase 01</div>
+                                <h3>Inception</h3>
+                                <p>The initial framework is conceptualized. A rigorous period of theorizing, drafting, and proving core hypotheses in sandbox environments.</p>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Item 2 -->
+                        <div class="timeline-item right">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content fade-up">
+                                <div class="timeline-date text-gradient">Phase 02</div>
+                                <h3>Deployment</h3>
+                                <p>Moving from theory to reality. Our first generation of interconnected nodes are deployed globally, establishing the primary backbone network.</p>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Item 3 -->
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content fade-up">
+                                <div class="timeline-date text-gradient">Phase 03</div>
+                                <h3>Symbiosis</h3>
+                                <p>Humans and machines begin operating in perfect harmony. Deep analytics provide insights previously thought impossible, driving exponential growth.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 8: CONCLUSION -->
+            <section id="conclusion" class="section conclusion-section">
+                <div class="bg-chapter-number" style="top: -20vh;">08</div>
+                <div class="container">
+                    <div class="conclusion-content">
+                        <p class="subtitle fade-up">Chapter 08 &mdash; The Future</p>
+                        <h2 class="section-title fade-up">Ready to build the next epoch together?</h2>
+                        <p class="section-desc fade-up">Join us in shaping the industries of tomorrow.</p>
+                        <div class="btn-group fade-up">
+                            <div class="btn-wrap"><a href="#" class="btn btn-primary magnetic"><span>Contact Us</span></a></div>
+                            <div class="btn-wrap"><a href="#" class="btn btn-text magnetic"><span>View Solutions &rarr;</span></a></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <footer class="footer">
+                    <div class="container footer-grid">
+                        <div class="footer-brand">
+                            <h2>EPOCH.</h2>
+                            <p>Precision engineering for a connected world.</p>
+                        </div>
+                        <div class="footer-links">
+                            <h4>Company</h4>
+                            <a href="#">About</a>
+                            <a href="#">Careers</a>
+                            <a href="#">News</a>
+                        </div>
+                        <div class="footer-links">
+                            <h4>Legal</h4>
+                            <a href="#">Privacy Policy</a>
+                            <a href="#">Terms of Service</a>
+                        </div>
+                    </div>
+                    <div class="container footer-bottom">
+                        <p>&copy; 2026 Epoch Industrial. All rights reserved.</p>
+                    </div>
+                </footer>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <!-- GSAP Core -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <!-- GSAP ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <!-- Lenis for smooth scroll -->
+    <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="main.js"></script>
+</body>
+</html>
